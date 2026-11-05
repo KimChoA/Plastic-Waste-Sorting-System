@@ -82,7 +82,7 @@ YOLOv8의 예측 신뢰도가 낮을 때는 객체 영역의 **명도와 표준�
 | 팀원 | 담당 영역 | 주요 구현 내용 |
 |---|---|---|
 | 이해준 |  |  |
-| 김초아 |  |  |
+| 김초아 | 기구 설계 / 서보모터 제어 / HPCA 구현 | 분류용 걸쇠 구조 설계·제작, Arduino 서보모터 연동 및 각도·동작 타이밍 조정, ROI 명도·표준편차 기반 HPCA 보조 분류 로직 구현 |
 | 조영준 |  |  |
 | 김승환 |  |  |
 
@@ -283,45 +283,6 @@ Arduino 스케치는 폴더와 `.ino` 파일의 이름을 동일하게 구성했
 - `loop()`에서 재질 명령 수신
 - `E`, `T`, `P`, `S`에 따라 각 재질의 분류 동작 수행
 - 동작 완료 후 남은 시리얼 수신 데이터 제거
-
----
-
-## 🚀 실행 방법
-
-### 1. Arduino 설정
-
-1. Arduino IDE에서 `arduino/sorting_controller/sorting_controller.ino`를 엽니다.
-2. 보드와 포트를 Arduino UNO에 맞게 선택합니다.
-3. Servo 라이브러리를 사용할 수 있는지 확인하고 스케치를 업로드합니다.
-4. 모터 배선과 전원을 확인한 뒤 Raspberry Pi에 USB로 연결합니다.
-
-### 2. Raspberry Pi 설정
-
-Raspberry Pi에서 카메라와 Picamera2가 동작하는 환경을 준비하고, 아래 Python 패키지를 설치합니다.
-
-```bash
-python3 -m pip install ultralytics opencv-python numpy pyserial
-```
-
-Picamera2는 Raspberry Pi OS의 카메라 환경에 맞게 별도로 준비해야 합니다.
-
-### 3. 모델 경로 설정
-
-학습 가중치 `best.pt`는 현재 제공된 소스 묶음에 포함되어 있지 않습니다. 가중치 파일을 준비한 뒤 `plastic_sorter.py`의 경로를 실제 위치로 변경합니다.
-
-```python
-MODEL_PATH = "/home/dogodog0401/best.pt"
-```
-
-### 4. 프로그램 실행
-
-저장소 루트에서 실행합니다.
-
-```bash
-python3 raspberry_pi/plastic_sorter.py
-```
-
-실행 화면에서 `q`를 누르면 종료됩니다.
 
 ---
 
